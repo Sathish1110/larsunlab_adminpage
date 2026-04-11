@@ -222,61 +222,6 @@ export default function Dashboard() {
 
   return (
     <div className="flex h-screen bg-[#F6F7FB]">
-      {/* SIDEBAR */}
-      <div className="w-[250px] bg-[#2B176F] text-white flex flex-col justify-between p-5">
-        <div>
-          <div className="flex items-center gap-3 mb-10">
-            <Image
-              src="/logo.jpg"
-              width={36}
-              height={36}
-              alt="logo"
-              className="rounded-md"
-            />
-            <h1 className="font-semibold text-sm">Larsun Labs</h1>
-          </div>
-
-          <ul className="space-y-2 text-sm">
-            {menu.map((item, i) => {
-              const isActive = pathname === item.path;
-
-              return (
-                <Link key={i} href={item.path}>
-                  <li
-                    className={`flex items-center gap-3 px-3 py-2 rounded-md
-                    ${
-                      isActive
-                        ? "bg-[#3A248C] text-orange-400"
-                        : "text-gray-300 hover:bg-[#3A248C]/50"
-                    }`}
-                  >
-                    <item.icon size={16} />
-                    {item.name}
-                  </li>
-                </Link>
-              );
-            })}
-          </ul>
-        </div>
-
-        {/* USER */}
-        <div className="bg-[#3A248C] p-3 rounded-lg">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-9 h-9 bg-gray-300 rounded-full" />
-            <div>
-              <p className="text-sm font-medium">Dr. Aris Thorne</p>
-              <p className="text-xs text-gray-300">Chief Administrator</p>
-            </div>
-          </div>
-
-          <button
-            onClick={handleLogout}
-            className="w-full bg-[#FF7A00] hover:bg-[#e96f00] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 rounded-md py-2 text-sm font-medium cursor-pointer"
-          >
-            Sign Out
-          </button>
-        </div>
-      </div>
 
       {/* MAIN */}
       <div className="flex-1 p-6 overflow-y-auto">
