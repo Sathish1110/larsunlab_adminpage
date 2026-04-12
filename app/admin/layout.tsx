@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -21,9 +22,28 @@ export default function AdminLayout({
   const pathname = usePathname();
   const router = useRouter();
 
+  // Check if this is the login page
+  const isLoginPage = pathname === "/admin/login";
+
+  // Check if user is authenticated on mount
+  useEffect(() => {
+    if (!isLoginPage) {
+      const isLoggedIn = document.cookie.includes("admin-auth=true");
+      if (!isLoggedIn) {
+        router.push("/admin/login");
+      }
+    }
+  }, [router, isLoginPage]);
+
   const handleLogout = () => {
+    // Clear all auth-related cookies
     document.cookie =
-      "admin-auth=; path=/; expires=Thu, 01 Jan 1970 00:00:00";
+      "admin-auth=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC";
+    document.cookie =
+      "admin-remember=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC";
+
+    // Redirect to login immediately
+    router.refresh();
     router.push("/admin/login");
   };
 
@@ -37,15 +57,24 @@ export default function AdminLayout({
     { name: "Settings", icon: Settings, path: "/admin/settingss" },
   ];
 
+  // If on login page, only render children without sidebar
+  if (isLoginPage) {
+    return <>{children}</>;
+  }
+
   return (
     <div className="flex h-screen">
-      
       {/* SIDEBAR */}
       <div className="w-[250px] bg-[#2B176F] text-white flex flex-col justify-between p-5">
-        
         <div>
           <div className="flex items-center gap-3 mb-10">
-            <Image src="/logo.jpg" width={36} height={36} alt="logo" className="rounded-md" />
+            <Image
+              src="/logo.jpg"
+              width={36}
+              height={36}
+              alt="logo"
+              className="rounded-md"
+            />
             <h1 className="text-sm font-semibold">Larsun Labs</h1>
           </div>
 
@@ -92,9 +121,7 @@ export default function AdminLayout({
       </div>
 
       {/* PAGE CONTENT */}
-      <div className="flex-1 overflow-y-auto bg-[#F6F7FB]">
-        {children}
-      </div>
+      <div className="flex-1 overflow-y-auto bg-[#F6F7FB]">{children}</div>
     </div>
   );
 }

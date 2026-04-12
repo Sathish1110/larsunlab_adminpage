@@ -26,9 +26,12 @@ export default function AdminLogin() {
       if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
         toast.success("Login successful 🎉");
 
-        // optional remember logic
+        // Set auth cookie to maintain session
+        document.cookie = "admin-auth=true; path=/";
+
+        // optional remember logic for additional persistence
         if (remember) {
-          document.cookie = "admin-auth=true; path=/";
+          document.cookie = "admin-remember=true; path=/; max-age=2592000"; // 30 days
         }
 
         router.push("/admin/dashboard");
